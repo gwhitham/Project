@@ -31,7 +31,7 @@ import javax.swing.table.TableModel;
  *
  * @author geraint
  */
-//FIXMe: Import to table on constructor
+
 public class ProductMenu extends javax.swing.JFrame {
     private DefaultTableModel productTableModel;
     Validation v = new Validation();
