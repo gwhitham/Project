@@ -268,6 +268,7 @@ public class CustomerForm extends javax.swing.JFrame {
                     txtEmail.setText("");
                     customerIdCounter++;
                     txtID.setText(String.valueOf(customerIdCounter));
+                    DataStructures.updateCustomers();
             }
             
                     

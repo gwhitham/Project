@@ -23,16 +23,23 @@ public class DataStructures {
         adminList = new AdminUser [u1.countLines("admin.txt")]; 
         String [][] cList = u1.getFileToArray("customer.txt");
         String [][] aList = u1.getFileToArray("admin.txt");
-        for(int i =0; i<cList.length;i++){
-            CustomerList[i] = new Customer(cList[i][0],cList[i][1],cList[i][2],cList[i][3],cList[i][4]);
-        }
         
         
+        updateCustomers(); 
         loadProducts();
         loadOrders();
         updateUsers();
     }
 
+    public static void updateCustomers() throws IOException{
+        Utils u1 = new Utils();
+        CustomerList = new Customer [u1.countLines("customer.txt")]; 
+         String [][] cList = u1.getFileToArray("customer.txt");
+        for(int i =0; i<cList.length;i++){
+            CustomerList[i] = new Customer(cList[i][0],cList[i][1],cList[i][2],cList[i][3],cList[i][4]);
+        }
+    }
+    
     public static Order[] getOrderList() {
         return orderList;
     }

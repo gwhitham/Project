@@ -6,3 +6,6 @@
 6,Ffion,Whitham,01824701111,ffi@hotmail.com
 7,Geraint,Whitham,01824101010,ger@hotmail.com
 8,Brad,Pitt,01824702255,brad@pit.com
+9,Efa,Whitham,01824706666,efa@yahoo.co.uk
+10,Mali,Ygath,0152585566,cat@cat.com
+11,John,Doe,018248255556,jon@jon.com
