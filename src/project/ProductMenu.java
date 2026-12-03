@@ -16,11 +16,14 @@ import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.AbstractListModel;
 import javax.swing.ComboBoxModel;
+import javax.swing.DefaultCellEditor;
+import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.ListModel;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -34,6 +37,7 @@ import javax.swing.table.TableModel;
 
 public class ProductMenu extends javax.swing.JFrame {
     private DefaultTableModel productTableModel;
+    private DefaultTableModel poTableModel;
     Validation v = new Validation();
     String gfilename = "";
     Utils u1 = new Utils();
@@ -75,6 +79,35 @@ public class ProductMenu extends javax.swing.JFrame {
             });
             
     }
+     
+     private void initialisePOTable(){
+            poTableModel = new DefaultTableModel(
+            
+                 // Updated column names
+                 new String[]{"ProductID", "Name", "Cost Price", "Quantity", "Complete"},0
+         );
+            orderTable.setModel(poTableModel);
+            poTableModel.addRow(new Object[]{0,0,0,0,false});
+            
+            Product [] currentProducts = DataStructures.productList;
+            String [] ids = new String[currentProducts.length];
+            int count = 0;
+            for(Product p:currentProducts){
+                ids[count]= p.getId();
+                count++;
+            }
+            
+            JComboBox<String> comboBox;
+            comboBox = new JComboBox<>(ids);
+
+            // 2. Get the target column (index 1 = "Role")
+            TableColumn roleColumn = orderTable.getColumnModel().getColumn(0);
+
+            // 3. Set the JComboBox as the cell editor for that column
+            roleColumn.setCellEditor(new DefaultCellEditor(comboBox));
+            
+            
+    }
     
      private void searchTable(String term){
             String normTerm = term.toLowerCase();
@@ -114,6 +147,7 @@ public class ProductMenu extends javax.swing.JFrame {
         txtImageConfirm.setVisible(false);
         initialiseTable();
         bttnEditSave.setVisible(false);
+        initialisePOTable();
     }
     
     
